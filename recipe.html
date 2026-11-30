@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share a Recipe | Abby & Justin</title>
+<link rel="stylesheet" href="https://use.typekit.net/sxq2uqn.css">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fff9ee; --rose: #c9826a; --warm-brown: #e7f7f0;
+    --warm-brown-dark: #517a76; --muted-gold: #c9a96e; --deep-sage: #5a7360;
+    --text-dark: #2d3f3a; --text-mid: #6b5a52; --text-light: #9a8880;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "brother-1816-printed", sans-serif; font-weight: 300; background: var(--cream); color: var(--text-dark); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 20px 48px 32px; background: transparent; transition: none; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H1200 V87 Q1180,75 1160,87 Q1140,99 1120,87 Q1100,75 1080,87 Q1060,99 1040,87 Q1020,75 1000,87 Q980,99 960,87 Q940,75 920,87 Q900,99 880,87 Q860,75 840,87 Q820,99 800,87 Q780,75 760,87 Q740,99 720,87 Q700,75 680,87 Q660,99 640,87 Q620,75 600,87 Q580,99 560,87 Q540,75 520,87 Q500,99 480,87 Q460,75 440,87 Q420,99 400,87 Q380,75 360,87 Q340,99 320,87 Q300,75 280,87 Q260,99 240,87 Q220,75 200,87 Q180,99 160,87 Q140,75 120,87 Q100,99 80,87 Q60,75 40,87 Q20,99 0,87 Z' fill='black'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H1200 V87 Q1180,75 1160,87 Q1140,99 1120,87 Q1100,75 1080,87 Q1060,99 1040,87 Q1020,75 1000,87 Q980,99 960,87 Q940,75 920,87 Q900,99 880,87 Q860,75 840,87 Q820,99 800,87 Q780,75 760,87 Q740,99 720,87 Q700,75 680,87 Q660,99 640,87 Q620,75 600,87 Q580,99 560,87 Q540,75 520,87 Q500,99 480,87 Q460,75 440,87 Q420,99 400,87 Q380,75 360,87 Q340,99 320,87 Q300,75 280,87 Q260,99 240,87 Q220,75 200,87 Q180,99 160,87 Q140,75 120,87 Q100,99 80,87 Q60,75 40,87 Q20,99 0,87 Z' fill='black'/%3E%3C/svg%3E"); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+  nav.scrolled { background: var(--cream); filter: drop-shadow(0 2px 0px #517a76); }
+  .nav-logo { font-family: deseo-medium, sans-serif; font-size: 1.2rem; font-weight: 400; letter-spacing: 0.12em; color: var(--warm-brown-dark); text-decoration: none; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-link { font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--warm-brown-dark); text-decoration: none; position: relative; }
+  .nav-link::after { content: ''; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 14px; height: 12px; background: url('assets/heart.svg') center / contain no-repeat; filter: invert(43%) sepia(17%) saturate(636%) hue-rotate(133deg) brightness(89%) contrast(87%); opacity: 0; transition: opacity 0.2s; }
+  .nav-link:hover::after { opacity: 1; }
+
+  .nav-rsvp { font-family: 'Jost', sans-serif; font-size: 0.65rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--warm-brown-dark); text-decoration: none; position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 14px 22px; z-index: 0; }
+  .nav-rsvp::before { content: ''; position: absolute; inset: -8px -10px; background: url('assets/stamp.svg') center / 100% 100% no-repeat; z-index: -1; pointer-events: none; }
+
+  .page-hero { padding: 160px 48px 80px; background: var(--warm-brown); text-align: center; }
+  .page-title { font-family: deseo-medium, sans-serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 300; color: var(--warm-brown-dark); line-height: 1.05; }
+  .page-subtitle { font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; color: var(--warm-brown-dark); margin-top: 16px; }
+
+  .rsvp-content { max-width: 600px; margin: 0 auto; padding: 80px 48px; }
+  @media (max-width: 640px) { .rsvp-content { padding: 56px 16px; } }
+
+  .rsvp-intro { font-family: 'Jost', sans-serif; font-size: 0.95rem; font-weight: 300; color: var(--text-mid); line-height: 1.75; margin-bottom: 0; text-align: center; }
+  .rsvp-intro strong { font-weight: 600; }
+
+  /* Form fields */
+  .form-field { margin-bottom: 28px; }
+  .form-field label { display: block; font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; }
+  .form-field input, .form-field textarea, .form-field select { width: 100%; padding: 14px 0; border: none; border-bottom: 1px solid rgba(74,55,40,0.2); background: transparent; font-family: 'Jost', sans-serif; font-size: 0.95rem; font-weight: 300; color: var(--text-dark); outline: none; transition: border-color 0.3s; }
+  .form-field input:focus, .form-field textarea:focus { border-color: var(--rose); }
+  .form-field textarea { resize: none; height: 80px; }
+  .field-hint { font-family: 'Jost', sans-serif; font-size: 0.75rem; font-weight: 300; color: var(--rose); font-style: italic; margin-top: 6px; }
+
+  /* Search */
+  .search-wrapper { position: relative; }
+  .search-dropdown { position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--cream); border: 1px solid rgba(81,122,118,0.2); z-index: 50; box-shadow: 0 8px 24px rgba(45,63,58,0.08); }
+  .search-result { padding: 14px 18px; cursor: pointer; border-bottom: 1px solid rgba(81,122,118,0.08); transition: background 0.15s; }
+  .search-result:last-child { border-bottom: none; }
+  .search-result:hover { background: var(--warm-brown); }
+  .search-result-name { font-family: 'Jost', sans-serif; font-size: 0.9rem; font-weight: 400; color: var(--text-dark); }
+  .search-result-household { font-family: 'Jost', sans-serif; font-size: 0.75rem; font-weight: 300; color: var(--text-light); margin-top: 2px; letter-spacing: 0.05em; }
+  .search-hint { font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 300; color: var(--text-light); font-style: italic; margin-top: 10px; }
+  .search-no-results { padding: 14px 18px; font-family: 'Jost', sans-serif; font-size: 0.85rem; font-weight: 300; color: var(--text-light); }
+
+  /* Household form */
+  .household-eyebrow { font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-light); margin-bottom: 8px; }
+  .household-name { font-family: deseo-medium, sans-serif; font-size: clamp(2rem, 5vw, 3rem); color: var(--warm-brown-dark); line-height: 1.1; margin-bottom: 48px; }
+
+  .member-card { border-top: 1px solid rgba(74,55,40,0.1); padding: 28px 0; }
+  .member-name { font-family: deseo-medium, sans-serif; font-size: 1.5rem; color: var(--warm-brown-dark); margin-bottom: 20px; }
+  .member-name.new-member-label { font-size: 1rem; font-family: 'Jost', sans-serif; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); }
+  .member-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  @media (max-width: 500px) { .member-grid { grid-template-columns: 1fr; } }
+
+  .remove-btn { font-family: 'Jost', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-light); background: none; border: none; cursor: pointer; padding: 0; margin-top: 4px; }
+  .remove-btn:hover { color: var(--rose); }
+
+  .add-guest-btn { width: 100%; padding: 16px; border: 1px dashed rgba(81,122,118,0.35); background: transparent; font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--warm-brown-dark); cursor: pointer; margin: 8px 0 48px; transition: all 0.2s; }
+  .add-guest-btn:hover { border-color: var(--warm-brown-dark); background: var(--warm-brown); }
+
+  /* Attendance */
+  .attendance-choice { display: flex; gap: 16px; margin-top: 4px; }
+  .attend-btn { flex: 1; padding: 14px; border: 1px solid rgba(74,55,40,0.2); background: transparent; font-family: 'Jost', sans-serif; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-mid); cursor: pointer; transition: all 0.2s; }
+  .attend-btn.selected, .attend-btn:hover { background: var(--warm-brown-dark); color: var(--cream); border-color: var(--warm-brown-dark); }
+
+  .radio-group { display: flex; gap: 24px; margin-top: 4px; }
+  .radio-label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-family: 'Jost', sans-serif; font-size: 0.88rem; font-weight: 300; color: var(--text-mid); }
+  .radio-label input { accent-color: var(--rose); width: 16px; height: 16px; cursor: pointer; }
+
+  /* Submit */
+  .form-submit { margin-top: 48px; text-align: center; }
+  .btn-outline { display: inline-block; font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--warm-brown-dark); background: transparent; padding: 15px 48px; cursor: pointer; border: 1px solid var(--warm-brown); transition: background 0.3s, color 0.3s, transform 0.2s; }
+  .btn-outline:hover:not(:disabled) { background: var(--warm-brown); color: var(--warm-brown-dark); transform: translateY(-2px); }
+  .btn-outline:disabled { opacity: 0.5; cursor: default; }
+  .start-over { font-family: 'Jost', sans-serif; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-light); background: none; border: none; cursor: pointer; padding: 0; text-decoration: underline; margin-top: 20px; display: block; width: 100%; }
+  .start-over:hover { color: var(--text-mid); }
+
+  .error-msg { font-family: 'Jost', sans-serif; font-size: 0.82rem; font-weight: 300; color: var(--rose); margin-top: 8px; }
+
+  /* Confirmation */
+  .confirmation { text-align: center; padding: 40px 0; }
+  .confirm-title { font-family: deseo-medium, sans-serif; font-size: clamp(2.5rem, 6vw, 4rem); color: var(--warm-brown-dark); margin-bottom: 24px; line-height: 1.1; }
+  .confirm-text { font-family: 'Jost', sans-serif; font-size: 0.95rem; font-weight: 300; color: var(--text-mid); line-height: 1.75; }
+
+  footer { background: var(--warm-brown); padding: 80px 24px; text-align: center; }
+  .footer-names { font-family: deseo-medium, sans-serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 300; font-style: italic; color: var(--warm-brown-dark); line-height: 1.05; margin-bottom: 24px; opacity: 0.9; }
+  .footer-line { width: 60px; height: 1px; background: var(--rose); margin: 0 auto 20px; }
+  .footer-sub { font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 300; letter-spacing: 0.25em; text-transform: uppercase; color: var(--warm-brown-dark); }
+  /* Text color: brown everywhere except the blue text on the tan (cream) background */
+  :root { --text-dark: #6b5a52; --text-light: #6b5a52; }
+  /* Light blue (mint) sections: all text teal */
+  .hero, .page-hero, .timeline-section, .inspo-card, footer { --warm-brown-dark: #517a76; --text-dark: #517a76; --text-mid: #517a76; --text-light: #517a76; }
+  footer .footer-names { font-family: 'La Belle Aurore', cursive; font-style: normal; font-weight: 400; letter-spacing: 0; font-size: 2.2rem; color: #517a76; }
+  footer .footer-names::before { content: ''; display: inline-block; width: 18px; height: 16px; margin-right: 12px; vertical-align: middle; background-color: #517a76; -webkit-mask: url('assets/heart.svg') center / contain no-repeat; mask: url('assets/heart.svg') center / contain no-repeat; }
+  .page-hero .page-title, .page-hero .page-subtitle { color: #517a76; }
+</style>
+<link rel="stylesheet" href="nav-mobile.css">
+<link rel="stylesheet" href="page-header.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="schedule.html" class="nav-link">Schedule</a>
+    <a href="travel.html" class="nav-link">Travel</a>
+    <a href="favorite-spots.html" class="nav-link">Our Favorite Spots</a>
+    <a href="faq.html" class="nav-link">FAQ</a>
+    <a href="registry.html" class="nav-link">Registry</a>
+    <a href="recipe.html" class="nav-link active">Share a Recipe</a>
+    <a href="rsvp.html" class="nav-rsvp">RSVP</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1 class="page-title">Share a Recipe</h1>
+  <p class="page-subtitle">For our recipe book</p>
+</div>
+
+<div class="rsvp-content">
+  <p class="rsvp-intro">We&rsquo;re making a recipe book filled with favorites from the people we love. Look up your name below, then share a family classic, a go-to dinner, or your signature cocktail. You can type it out or add a photo of the recipe card.</p>
+  <iframe id="cheersto-rsvp" src="https://cheersto.love/abbyandjustin2027/rsvp?embed=1&amp;start=recipe" title="Share a recipe" style="width:100%;border:0;min-height:520px;margin-top:-20px;display:block;" loading="lazy"></iframe>
+</div>
+
+<footer>
+  <div class="footer-names">love, a &amp; j</div>
+  <div class="footer-line"></div>
+  <div class="footer-sub">March 12, 2027 &nbsp;·&nbsp; Callanwolde Fine Arts Center</div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+
+  // Recipe form embed: resize to fit, and scroll back up when the form moves to a new step
+  window.addEventListener("message", function (e) {
+    if (e.origin !== "https://cheersto.love") return;
+    var f = document.getElementById("cheersto-rsvp");
+    if (e.data && e.data.type === "cheersto:rsvp-height") f.style.height = e.data.height + "px";
+    if (e.data && e.data.type === "cheersto:rsvp-step" && f.getBoundingClientRect().top < 0) f.scrollIntoView({ behavior: "smooth" });
+  });
+</script>
+<script src="nav-mobile.js"></script>
+</body>
+</html>
