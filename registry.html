@@ -56,7 +56,7 @@
 
   .page-content { max-width: 760px; margin: 0 auto; padding: 80px 48px; text-align: center; }
   .registry-intro { font-family: 'Jost', sans-serif; font-size: 1rem; font-weight: 300; color: var(--text-mid); line-height: 1.8; margin-bottom: 64px; }
-  .registry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .registry-grid { display: grid; grid-template-columns: minmax(0, 420px); justify-content: center; gap: 24px; }
   .registry-card { border: 1px solid rgba(81,122,118,0.3); padding: 40px 32px; text-align: center; transition: border-color 0.3s, transform 0.2s; text-decoration: none; display: block; }
   .registry-card:hover { border-color: var(--warm-brown-dark); transform: translateY(-3px); }
   .registry-store { font-family: deseo-medium, sans-serif; font-size: 1.5rem; font-weight: 300; color: var(--warm-brown-dark); display: block; margin-bottom: 8px; }
@@ -99,16 +99,12 @@
 
 <div class="page-content">
   <p class="registry-intro">
-    We are so grateful you're celebrating with us. If you'd like to give a gift, we've registered at a few of our favourite places below. Thank you from the bottom of our hearts.
+    We are so grateful you're celebrating with us. If you'd like to give a gift, you can find our registry on Zola below. Thank you from the bottom of our hearts.
   </p>
   <div class="registry-grid">
-    <a href="#" class="registry-card">
-      <span class="registry-store">Registry One</span>
-      <span class="registry-desc">Add your registry link here</span>
-    </a>
-    <a href="#" class="registry-card">
-      <span class="registry-store">Registry Two</span>
-      <span class="registry-desc">Add your registry link here</span>
+    <a href="https://www.zola.com/registry/abbyandjustinmarch12" class="registry-card" target="_blank" rel="noopener">
+      <span class="registry-store">Zola</span>
+      <span class="registry-desc">View our registry</span>
     </a>
   </div>
 </div>
