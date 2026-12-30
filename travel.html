@@ -87,6 +87,12 @@
   a.hotel-btn { transition: background 0.3s, color 0.3s; }
   a.hotel-btn:hover { background: var(--warm-brown-dark); color: var(--cream); }
   .hotel-contact { font-family: 'Jost', sans-serif; font-size: 0.8rem; font-weight: 300; color: var(--text-mid); margin-top: 18px; line-height: 1.7; }
+  .hotel-notice { margin-top: 18px; font-family: 'Jost', sans-serif; color: var(--text-mid); }
+  .hotel-notice summary { cursor: pointer; list-style: none; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--warm-brown-dark); }
+  .hotel-notice summary::-webkit-details-marker { display: none; }
+  .hotel-notice summary::after { content: '+'; margin-left: 8px; font-weight: 400; }
+  .hotel-notice[open] summary::after { content: '\2212'; }
+  .hotel-notice p { font-size: 0.8rem; font-weight: 300; line-height: 1.7; margin-top: 10px; }
   .hotel-contact-label { font-family: 'Jost', sans-serif; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--warm-brown-dark); margin-bottom: 6px; }
   .hotel-contact strong { font-weight: 500; }
   .hotel-contact a { color: var(--warm-brown-dark); text-underline-offset: 3px; }
@@ -219,6 +225,13 @@
         Call the front desk at <a href="tel:+14047455000">(404) 745-5000</a>. If you run into any issues, contact Sydney Rullan, Sales Coordinator:<br>
         <a href="tel:+14047455712">(404) 745-5712</a> &middot; <a href="mailto:Sydney.Rullan@loewshotels.com">Sydney.Rullan@loewshotels.com</a>
       </div>
+
+      <details class="hotel-notice">
+        <summary>A Note from Loews About Booking Scams</summary>
+        <p>Loews has let us know about a scam called &ldquo;reservation hijacking&rdquo; that&rsquo;s affecting hotels across the industry. Fraudsters who have gotten hold of real booking details pretend to be the hotel and send messages by WhatsApp, text or other messaging apps. They ask guests to confirm a booking or make a payment through a link, and the messages may include your confirmation number, name and dates.</p>
+        <p>These messages are not from Loews. Loews will never ask for payment information through WhatsApp, text or any other messaging app, so please ignore any message like this. If you&rsquo;ve already shared payment details in response to one, contact your bank or card company right away.</p>
+        <p>If you have questions about your reservation, contact Loews directly at <a href="tel:+14047455000">(404) 745-5000</a>.</p>
+      </details>
     </div>
 
     <div class="other-hotels">
