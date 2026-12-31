@@ -117,16 +117,20 @@
   .hood-desc { display: block; font-family: 'Jost', sans-serif; font-size: 0.92rem; font-weight: 300; color: var(--text-mid); line-height: 1.7; margin-top: 4px; }
   @media (max-width: 640px) { .hotel-block { padding: 20px; } }
 
-  /* Sections separated by a gray wavy line, like the header edge */
+  /* Sections alternate tan and light blue, like the homepage */
   .tsec { padding: 72px 48px; position: relative; }
-  .tsec + .tsec::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14' viewBox='0 0 40 14'%3E%3Cpath d='M0 7 Q10 1 20 7 Q30 13 40 7' fill='none' stroke='%23d3d3d3' stroke-width='1.5'/%3E%3C/svg%3E") left center / 40px 14px repeat-x; }
   .tsec-inner { max-width: 800px; margin: 0 auto; }
-  .tsec-label { display: block; font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--rose); margin-bottom: 10px; }
+  .tsec-label { display: block; font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 10px; }
   .tsec .travel-heading { font-size: 2rem; line-height: 1.15; }
   .tsec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
   .tsec-grid .travel-heading { font-size: 1.8rem; }
   .tsec .hotel-card { border-top: 1px solid #d3d3d3; padding-top: 32px; margin-top: 32px; }
   .tsec .hotel-card + .hotel-card { margin-top: 48px; }
+  .tsec--mint { background: var(--warm-brown); --warm-brown-dark: #517a76; --text-dark: #517a76; --text-mid: #517a76; --text-light: #517a76; --rose: #517a76; }
+  .tsec--mint .hotel-img { filter: brightness(0) invert(43%) sepia(17%) saturate(636%) hue-rotate(133deg) brightness(89%) contrast(87%); mix-blend-mode: normal; }
+  .tsec--mint .hotel-card { border-top-color: rgba(81,122,118,0.3); }
+  .tsec--mint .hotel-perks li::before { background-color: #517a76; }
+  .tsec--mint .hood-list, .tsec--mint .hood-list li { border-color: rgba(81,122,118,0.3); }
   .scam-alert { margin-top: 48px; }
   @media (max-width: 640px) {
     .tsec { padding: 52px 20px; }
@@ -176,7 +180,7 @@
   </div>
 </section>
 
-<section class="tsec">
+<section class="tsec tsec--mint">
   <div class="tsec-inner">
     <span class="tsec-label">Where to Stay</span>
     <h2 class="travel-heading">Our Hotel Blocks</h2>
@@ -281,7 +285,7 @@
   </div>
 </section>
 
-<section class="tsec">
+<section class="tsec tsec--mint">
   <div class="tsec-inner">
     <span class="tsec-label">Great Neighborhoods to Stay</span>
     <h2 class="travel-heading">Prefer an Airbnb?</h2>
