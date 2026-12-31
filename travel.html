@@ -117,6 +117,26 @@
   .hood-desc { display: block; font-family: 'Jost', sans-serif; font-size: 0.92rem; font-weight: 300; color: var(--text-mid); line-height: 1.7; margin-top: 4px; }
   @media (max-width: 640px) { .hotel-block { padding: 20px; } }
 
+  /* Shaded sections, like the homepage */
+  .tsec { padding: 88px 48px; }
+  .tsec--cream { background: var(--cream); }
+  .tsec--mint { background: var(--warm-brown); --text-mid: #517a76; }
+  .tsec--blush { background: var(--light-blush); }
+  .tsec-inner { max-width: 800px; margin: 0 auto; }
+  .tsec-label { display: block; font-family: 'Jost', sans-serif; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--rose); margin-bottom: 10px; }
+  .tsec .travel-heading { font-size: 2.6rem; line-height: 1.1; }
+  .tsec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .tsec-grid .travel-heading { font-size: 2.1rem; }
+  .tsec--mint .hotel-card { background: var(--cream); border-top: none; border-radius: 6px; padding: 36px 40px; margin-top: 32px; --text-mid: #6b5a52; }
+  .tsec--mint .hotel-card + .hotel-card { margin-top: 28px; }
+  .tsec--blush .hood-list, .tsec--blush .hood-list li { border-color: rgba(107,90,82,0.2); }
+  .scam-alert { margin-top: 48px; }
+  @media (max-width: 640px) {
+    .tsec { padding: 56px 20px; }
+    .tsec .travel-heading { font-size: 2.1rem; }
+    .tsec-grid { grid-template-columns: 1fr; gap: 40px; }
+    .tsec--mint .hotel-card { padding: 24px 18px; }
+  }
   footer { background: var(--warm-brown); padding: 80px 24px; text-align: center; }
   .footer-names { font-family: deseo-medium, sans-serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 300; font-style: italic; color: var(--warm-brown-dark); line-height: 1.05; margin-bottom: 24px; opacity: 0.9; }
   .footer-line { width: 60px; height: 1px; background: var(--rose); margin: 0 auto 20px; }
@@ -152,13 +172,17 @@
   <p class="page-subtitle">See you In ATL!</p>
 </div>
 
-<div class="page-content">
-  <div class="travel-block">
+<section class="tsec tsec--cream">
+  <div class="tsec-inner">
+    <span class="tsec-label">Arriving</span>
     <h2 class="travel-heading">Getting Here</h2>
     <p class="travel-body">Atlanta is served by Hartsfield-Jackson Atlanta International Airport (ATL), one of the busiest airports in the world with direct flights from most major cities. The Callanwolde Fine Arts Center is approximately 20 minutes from the airport.</p>
   </div>
+</section>
 
-  <div class="travel-block">
+<section class="tsec tsec--mint">
+  <div class="tsec-inner">
+    <span class="tsec-label">Our Hotel Blocks</span>
     <h2 class="travel-heading">Where to Stay</h2>
     <p class="travel-body">Make a weekend of it! We&rsquo;ve saved blocks of rooms at two great hotels, both at discounted rates, so you can stay somewhere as fun as the party.</p>
     <div class="hotel-card">
@@ -225,9 +249,13 @@
         <a href="tel:+14047455712">(404) 745-5712</a> &middot; <a href="mailto:Sydney.Rullan@loewshotels.com">Sydney.Rullan@loewshotels.com</a>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="other-hotels">
-      <h3 class="other-hotels-label">Other Great Options</h3>
+<section class="tsec tsec--cream">
+  <div class="tsec-inner">
+    <span class="tsec-label">More Hotels</span>
+    <h2 class="travel-heading">Other Great Options</h2>
       <p class="other-hotels-note">We don&rsquo;t have room blocks at these hotels, so you&rsquo;ll book at their regular rates, but they&rsquo;re all great picks close to the city&rsquo;s best spots.</p>
       <div class="other-hotel">
         <div class="hotel-name">Hampton Inn &amp; Suites Atlanta-Midtown</div>
@@ -247,7 +275,6 @@
         <p class="hotel-detail">Apartment-style suites inside Ponce City Market, with kitchenettes, in-unit laundry and a heated rooftop pool. Great if you want a little more space, and the BeltLine is right outside.</p>
         <a class="spot-link" href="https://www.placemakr.com/locations/atlanta/scout-living" target="_blank" rel="noopener">View Suites</a>
       </div>
-    </div>
 
     <div class="scam-alert" role="note">
       <div class="scam-alert-label">&#9733; A Note About Booking Scams</div>
@@ -255,10 +282,14 @@
       <p>These messages are not from Loews. Loews will never ask for payment information through WhatsApp, text or any other messaging app, so please ignore any message like this. If you&rsquo;ve already shared payment details in response to one, contact your bank or card company right away.</p>
       <p>If you have questions about your reservation, contact Loews directly at <a href="tel:+14047455000">(404) 745-5000</a>.</p>
     </div>
+  </div>
+</section>
 
-    <div class="other-hotels">
-      <h3 class="other-hotels-label">Prefer an Airbnb?</h3>
-      <p class="other-hotels-note">These are our favorite neighborhoods to stay in. They&rsquo;re all close to the venue and to lots of our favorite spots.</p>
+<section class="tsec tsec--blush">
+  <div class="tsec-inner">
+    <span class="tsec-label">Home Away From Home</span>
+    <h2 class="travel-heading">Prefer an Airbnb?</h2>
+    <p class="travel-body">These are our favorite neighborhoods to stay in. They&rsquo;re all close to the venue and to lots of our favorite spots.</p>
       <ul class="hood-list">
         <li><span class="hood-name">Inman Park</span><span class="hood-desc">Leafy streets, Victorian homes and some of our favorite restaurants, right on the BeltLine.</span></li>
         <li><span class="hood-name">Virginia-Highland</span><span class="hood-desc">A walkable, charming neighborhood packed with bars, restaurants and boutiques.</span></li>
@@ -268,19 +299,24 @@
         <li><span class="hood-name">Poncey-Highland</span><span class="hood-desc">Right between Ponce City Market and the BeltLine, with lots to eat and drink nearby.</span></li>
         <li><span class="hood-name">Midtown</span><span class="hood-desc">The heart of the city, close to Piedmont Park, the Botanical Garden and plenty of restaurants.</span></li>
       </ul>
-    </div>
   </div>
+</section>
 
-  <div class="travel-block">
+<section class="tsec tsec--cream">
+  <div class="tsec-inner tsec-grid">
+    <div class="tsec-col">
+    <span class="tsec-label">On the Ground</span>
     <h2 class="travel-heading">Getting Around</h2>
     <p class="travel-body">Atlanta is a car-friendly city, but traffic can get pretty bad, especially during rush hour, so give yourself some extra time to get around. We recommend using rideshare apps like Uber or Lyft for easy travel between events. Parking is available at the venue.</p>
-  </div>
-
-  <div class="travel-block">
+    </div>
+    <div class="tsec-col">
+    <span class="tsec-label">While You&rsquo;re Here</span>
     <h2 class="travel-heading">Things to Do</h2>
     <p class="travel-body">Sticking around to explore? We&rsquo;ve rounded up the places we love most to eat, drink and explore. Check out <a href="favorite-spots.html">Our Favorite Spots</a> for our personal recommendations around Atlanta.</p>
+    <a class="hotel-btn" href="favorite-spots.html">See Our Favorite Spots</a>
+    </div>
   </div>
-</div>
+</section>
 
 <footer>
   <div class="footer-names">love, a &amp; j</div>
